@@ -8,13 +8,14 @@ import { ArrowLeft, Check, Eye, EyeOff, Mail } from 'lucide-react'
 import { useEffect, useRef, useState, type ClipboardEvent, type CSSProperties, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { getSupabaseConfig } from '@/lib/supabase/config'
+import { LegalDocument } from '@/app/legal-content'
 
 const syne = Syne({
   subsets: ['latin'],
   weight: ['700', '800'],
 })
 
-type Screen = 'login' | 'signup' | 'sent' | 'forgot' | 'verify' | 'password'
+type Screen = 'login' | 'signup' | 'sent' | 'forgot' | 'verify' | 'password' | 'terms' | 'privacy'
 type VerifyPurpose = 'signup' | 'recovery'
 type VerifyChannel = 'email' | 'phone'
 type FieldKey = 'fullName' | 'identifier' | 'password' | 'confirmPassword' | 'terms'
@@ -88,6 +89,7 @@ export default function AuthExperience({ recovery = false, initialMode = 'login'
   const [message, setMessage] = useState('')
   const [isError, setIsError] = useState(false)
   const [errors, setErrors] = useState<FieldErrors>({})
+  const [legalReturnScreen, setLegalReturnScreen] = useState<Screen>('signup')
   const codeInputs = useRef<Array<HTMLInputElement | null>>([])
 
   useEffect(() => {
@@ -111,6 +113,11 @@ export default function AuthExperience({ recovery = false, initialMode = 'login'
     setMessage('')
     setIsError(false)
     setErrors({})
+  }
+
+  function openLegalDocument(document: 'terms' | 'privacy') {
+    setLegalReturnScreen(screen)
+    setScreen(document)
   }
 
   function modeLink(target: 'login' | 'signup') {
@@ -407,6 +414,10 @@ export default function AuthExperience({ recovery = false, initialMode = 'login'
   }
 
   const isLoginOrSignup = screen === 'login' || screen === 'signup'
+  if (screen === 'terms' || screen === 'privacy') {
+    return <main className="min-h-screen overflow-y-auto bg-[#F5F7FA] px-4 py-8 sm:px-8 sm:py-12"><LegalDocument kind={screen} onBack={() => setScreen(legalReturnScreen)} /></main>
+  }
+
   const heading = {
     login: 'Welcome Back!',
     signup: 'Create your account',
@@ -515,7 +526,11 @@ export default function AuthExperience({ recovery = false, initialMode = 'login'
                     <span className="auth-check-box" aria-hidden="true">
                       <Check size={12} strokeWidth={3} aria-hidden="true" />
                     </span>
-                    <span>I agree to the Terms of Service and Privacy Policy.</span>
+                    <span>I agree to the</span>
+                    <button type="button" onClick={() => openLegalDocument('terms')} className="auth-link">Terms of Service</button>
+                    <span>and</span>
+                    <button type="button" onClick={() => openLegalDocument('privacy')} className="auth-link">Privacy Policy</button>
+                    <span>.</span>
                   </label>
                   {errors.terms && <p id="signup-terms-error" className="auth-error" role="alert">{errors.terms}</p>}
                 </div>

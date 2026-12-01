@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<VBox fx:id="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tatakswap.desktop.ui.ContentPageController" styleClass="page" spacing="16">
+  <Label fx:id="eyebrow" styleClass="eyebrow"/>
+  <Label fx:id="heading" styleClass="page-title" wrapText="true"/>
+  <Label fx:id="subtitle" styleClass="subtitle" wrapText="true"/>
+</VBox>

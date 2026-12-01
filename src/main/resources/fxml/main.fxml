@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tatakswap.desktop.ui.TatakSwapController" styleClass="app-shell">
+  <StackPane fx:id="content" styleClass="content-host" />
+  <Label fx:id="statusLabel" managed="false" visible="false" />
+</StackPane>
